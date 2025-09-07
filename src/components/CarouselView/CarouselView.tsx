@@ -4,6 +4,7 @@ import { IoIosArrowBack } from "react-icons/io";
 import { IoIosArrowForward } from "react-icons/io";
 import { RxCross2 } from "react-icons/rx";
 import photoOrdering from "../../photoOrdering.json";
+import { escape } from "querystring";
 
 interface CarouselViewProps {
   currentPhoto: string;
@@ -34,6 +35,21 @@ const CarouselView: FC<CarouselViewProps> = ({
     return () => window.removeEventListener("resize", updatePhotoSizeLimiters);
   }, []);
 
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        escapeCarousel(setCarousel);
+      } else if (e.key === "ArrowLeft" && isLeftArrowActive) {
+        rotateCarousel(setCarousel, currentPhotoIndex, -1);
+      } else if (e.key === "ArrowRight" && isRightArrowActive) {
+        rotateCarousel(setCarousel, currentPhotoIndex, 1);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  });
+
   return (
     <div
       className={`${styles.CarouselView} ${isDarkMode ? styles.darkMode : ""}`}
@@ -47,7 +63,7 @@ const CarouselView: FC<CarouselViewProps> = ({
           className={getArrowClassNames(isLeftArrowActive, true)}
           onClick={() => {
             if (isLeftArrowActive) {
-              updateCarousel(setCarousel, changePhoto(currentPhotoIndex, -1));
+              rotateCarousel(setCarousel, currentPhotoIndex, -1);
             }
           }}
         />
@@ -56,7 +72,7 @@ const CarouselView: FC<CarouselViewProps> = ({
           className={getArrowClassNames(isRightArrowActive, false)}
           onClick={() => {
             if (isRightArrowActive) {
-              updateCarousel(setCarousel, changePhoto(currentPhotoIndex, 1));
+              rotateCarousel(setCarousel, currentPhotoIndex, 1);
             }
           }}
         />
@@ -87,6 +103,22 @@ function changePhoto(currentPhotoIndex: number, indexChange: number): string {
   const nextPhoto =
     photoOrdering.at(currentPhotoIndex + indexChange)?.name ?? "";
   return nextPhoto;
+}
+
+function escapeCarousel(setCarousel: Function) {
+  updateCarousel(setCarousel, "");
+}
+
+function rotateCarousel(
+  setCarousel: Function,
+  currentPhotoIndex: number,
+  changeIndex: number
+) {
+  updateCarousel(setCarousel, changePhoto(currentPhotoIndex, changeIndex));
+}
+
+function rightCarousel(setCarousel: Function, currentPhotoIndex: number) {
+  updateCarousel(setCarousel, changePhoto(currentPhotoIndex, 1));
 }
 
 function updateCarousel(setCarousel: Function, value: string): void {
