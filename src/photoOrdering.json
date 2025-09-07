@@ -48,7 +48,7 @@
   { "name": "closedCarousel.jpg" },
   { "name": "happyBDay.jpg" },
   { "name": "duckWithDucklings.jpg" },
-  { "name": "pigeonInFrontOfSign.jpg" },
+  { "name": "birdInFrontOfSign.jpg" },
   { "name": "birdOnRoof.jpg" },
   { "name": "operaHousePortrait1.jpg" },
   { "name": "sunglassesOnNeck.jpg" },
@@ -68,5 +68,6 @@
   { "name": "squirrel.jpg" },
   { "name": "rocksAtBeach.jpg" },
   { "name": "poolByOcean.jpg" },
-  { "name": "birdTuckedIntoFlower.jpg" }
+  { "name": "birdTuckedIntoFlower.jpg" },
+  { "name": "tree.jpg" }
 ]

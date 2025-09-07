@@ -51,7 +51,7 @@ const CarouselView: FC<CarouselViewProps> = ({
             }
           }}
         />
-        <img src={`/pictures/${currentPhoto}`} />
+        <img src={`/pictures/fullSize/${currentPhoto}`} />
         <IoIosArrowForward
           className={getArrowClassNames(isRightArrowActive, false)}
           onClick={() => {
