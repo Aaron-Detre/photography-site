@@ -11,7 +11,7 @@ const PhotoColumn: FC<PhotoColumnProps> = ({ photoNames, setCarousel }) => (
     {photoNames.map((photoName) => (
       <img
         key={photoName}
-        src={`/pictures/${photoName}`}
+        src={`/pictures/compressed/${photoName}`}
         loading="lazy"
         onClick={() => setCarousel(photoName)}
       />
