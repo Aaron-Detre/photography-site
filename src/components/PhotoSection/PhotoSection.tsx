@@ -34,33 +34,20 @@ const PhotoSection: FC<PhotoSectionProps> = ({ setCarousel }) => {
 
 function updatePhotoColumns(setCarousel: Function): ReactElement {
   if (window.innerWidth <= 900) {
-    return (
-      <PhotoColumn
-        photoNames={photoOrdering.map((photo) => photo.name)}
-        setCarousel={setCarousel}
-      />
-    );
+    return <PhotoColumn photos={photoOrdering} setCarousel={setCarousel} />;
   } else {
     return (
       <>
-        <PhotoColumn
-          photoNames={getPhotoColumn(true)}
-          setCarousel={setCarousel}
-        />
-        <PhotoColumn
-          photoNames={getPhotoColumn(false)}
-          setCarousel={setCarousel}
-        />
+        <PhotoColumn photos={filterPhotos(true)} setCarousel={setCarousel} />
+        <PhotoColumn photos={filterPhotos(false)} setCarousel={setCarousel} />
       </>
     );
   }
 }
 
-function getPhotoColumn(evenIndexed: boolean): string[] {
-  return filterPhotos(evenIndexed).map((photo) => photo.name);
-}
-
-function filterPhotos(evenIndexed: boolean): { name: string }[] {
+function filterPhotos(
+  evenIndexed: boolean
+): { name: string; width: number; height: number }[] {
   return photoOrdering.filter((photo, index) => {
     let includePhoto: boolean;
     if (evenIndexed) {
